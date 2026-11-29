@@ -7,12 +7,12 @@
 let
     desktop = {
         minimum_height = "${toString (1080 - (colors.bar_width + colors.window_gap))}";
-        width = "460";
+        width = "500";
         text = builtins.readFile ./conky.txt;
     };
     laptop = {
         minimum_height = "${toString (768 - (colors.bar_width + colors.window_gap))}";
-        width = "400";
+        width = "450";
         text = builtins.readFile ./conky_laptop.txt;
     };
 
@@ -29,7 +29,7 @@ in
         extraConfig = ''
             conky.config = {
                 alignment = 'top_left',
-                gap_x = 0,
+                gap_x = ${toString colors.window_gap},
                 gap_y = ${toString (colors.bar_width + colors.window_gap)},
                 minimum_height = ${selectedConfig.minimum_height},
                 minimum_width = ${selectedConfig.width},
