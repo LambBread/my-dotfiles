@@ -25,6 +25,8 @@
         ristretto
         atril
 
+        kitty
+
         freecad
         blender
         orca-slicer

@@ -67,6 +67,8 @@
                     };
                     colors = import ./colors.nix { inherit pkgs inputs; };
                     qogir-theme-pkg = mkThemePkg system colors;
+                    nixLogo = ./res/nix-logo.png;
+                    nixUwuLogo = ./res/nixuwu.png;
                 in
                 nixpkgs.lib.nixosSystem {
                     inherit system;
@@ -76,6 +78,8 @@
                             personal
                             colors
                             qogir-theme-pkg
+                            nixLogo
+                            nixUwuLogo
                             ;
                     };
                     modules = [
@@ -92,6 +96,8 @@
                                     personal
                                     colors
                                     qogir-theme-pkg
+                                    nixLogo
+                                    nixUwuLogo
                                     ;
                             };
                             home-manager.users.${personal.SHORT_NAME} = import ./hosts/${hostname}/home.nix;

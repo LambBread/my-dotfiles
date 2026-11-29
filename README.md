@@ -133,5 +133,8 @@ The default wallpaper is "Starry Sky", made by an unknown Reddit user on a [dele
 > from [nixos/branding](https://github.com/NixOS/branding),
 > licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
+> "NixOwOs" logo by [u/ant-arctica](https://www.reddit.com/r/linuxmasterrace/comments/lzdwl4/nixowos/), based on 
+> original NixOS Logo by Tim Cuthbertson.
+
 A fork of the GTK theme [Qogir](https://github.com/vinceliuice/Qogir-theme) and a fork of the icon theme
-[Rowaita](https://github.com/4e6anenk0/Rowaita-icon-theme) are used in the NixOS config.
+[Rowaita](https://github.com/4e6anenk0/Rowaita-icon-theme) are used.

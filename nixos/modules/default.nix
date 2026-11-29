@@ -2,6 +2,7 @@
     pkgs,
     colors,
     personal,
+    nixLogo,
     ...
 }:
 let
@@ -31,7 +32,6 @@ let
                 gowall convert ${backgroundImg} --output $out -t my-custom --preview false
             '';
 
-    nixLogo = ./plymouth/custom-nix-center/nix-logo.png;
     plymouthScript = ./plymouth/custom-nix-center/custom-nix-center.script;
     plymouthConfig = ./plymouth/custom-nix-center/custom-nix-center.plymouth;
 
@@ -153,6 +153,7 @@ in
     programs.appimage.enable = true;
     programs.appimage.binfmt = true;
     security.polkit.enable = true;
+    security.polkit.enablePkexecWrapper = true;
     services.blueman.enable = true;
     services.dbus.enable = true;
     services.envfs.enable = true;

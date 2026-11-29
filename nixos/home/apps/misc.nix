@@ -3,7 +3,6 @@
     pkgs,
     colors,
     personal,
-    qogir-theme-pkg,
     ...
 }:
 let
@@ -54,8 +53,6 @@ in
             };
         };
     };
-
-    home.file.".themes/${colors.theme}".source = "${qogir-theme-pkg}/share/themes/${colors.theme}";
 
     programs.git = {
         enable = true;

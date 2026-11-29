@@ -1,5 +1,6 @@
 {
     colors,
+    qogir-theme-pkg,
     ...
 }:
 {
@@ -40,6 +41,10 @@
         @define-color theme_fg_color @custom-col-l-white;
         @define-color theme_bg_color @custom-col-black;
     '';
+    home.sessionVariables = {
+        GTK_THEME = "${colors.theme}";
+    };
+    home.file.".themes/${colors.theme}".source = "${qogir-theme-pkg}/share/themes/${colors.theme}";
     xdg.configFile."gtk-3.0/gtk.css".text =
         builtins.replaceStrings
             [ "MonaspiceAr Nerd Font Mono" "16px" ]

@@ -34,7 +34,7 @@
             "rm" = "rm -v";
             "cp" = "cp -v";
             "mv" = "mv -v";
-            "btw" = "echo \"I use NixOS, Neovim, and bspwm btw\"";
+            "btw" = "echo \"I use NixOS btw\"";
             "nrs" = "sudo nixos-rebuild switch --flake /etc/nixos/#desktop";
             "nrsl" = "sudo nixos-rebuild switch --flake /etc/nixos/#laptop";
             "ncg" = "sudo nix-collect-garbage";
@@ -52,6 +52,8 @@
 
             if [[ $- == *i* ]]; then
                 source ${pkgs.blesh}/share/blesh/ble.sh
+                fetch
+                btw
             fi
         '';
     };
