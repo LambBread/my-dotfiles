@@ -7,3 +7,4 @@ result
 *.qcow2
 
 nixos/personal.nix
+TODO.md

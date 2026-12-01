@@ -2,7 +2,7 @@
     pkgs,
     colors,
     personal,
-    nixLogo,
+    nixUwuLogo,
     ...
 }:
 let
@@ -43,7 +43,7 @@ let
             cp ${plymouthScript} $out/share/plymouth/themes/custom-nix-center/custom-nix-center.script
             cp ${plymouthConfig} $out/share/plymouth/themes/custom-nix-center/custom-nix-center.plymouth
             cp ${processedBackground} $out/share/plymouth/themes/custom-nix-center/background.png
-            cp ${nixLogo} $out/share/plymouth/themes/custom-nix-center/nix-logo.png
+            cp ${nixUwuLogo} $out/share/plymouth/themes/custom-nix-center/nix-logo.png
         '';
     };
 
@@ -52,7 +52,6 @@ in
     imports = [
         ./clean.nix
         ./commonpkgs.nix
-        ./kmscon.nix
         ./nixvim
     ];
 
@@ -205,6 +204,7 @@ in
             enable = true;
         };
     };
+    systemd.services."getty@tty7".enable = false;
     # services.dbus.packages = [ pkgs.diodon pkgs.zeitgeist ];
     hardware.graphics.enable = true;
     hardware.graphics.enable32Bit = true;
