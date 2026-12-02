@@ -3,6 +3,7 @@
     inputs,
     colors,
     qogir-theme-pkg,
+    arc-kde-pkg,
     ...
 }:
 # let
@@ -44,7 +45,7 @@
         }).${pkgs.stdenv.hostPlatform.system}
 
         colors.cursor_pkg
-        arc-kde-theme
+        arc-kde-pkg
         libsForQt5.qtstyleplugin-kvantum
         kdePackages.qtstyleplugin-kvantum
 

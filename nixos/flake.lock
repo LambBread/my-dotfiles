@@ -1,5 +1,25 @@
 {
   "nodes": {
+    "arc-kde-fork": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796176398,
+        "narHash": "sha256-uVQ6ez3El+pM3BF29YEaN5g3qODrdHAmiNQCgM5N+EE=",
+        "owner": "LambBread",
+        "repo": "arc-kde",
+        "rev": "1a0fd00969c27744b68f1560cf9cdeb74ef2b995",
+        "type": "github"
+      },
+      "original": {
+        "owner": "LambBread",
+        "repo": "arc-kde",
+        "type": "github"
+      }
+    },
     "firefox-addons": {
       "inputs": {
         "nixpkgs": [
@@ -214,6 +234,7 @@
     },
     "root": {
       "inputs": {
+        "arc-kde-fork": "arc-kde-fork",
         "firefox-addons": "firefox-addons",
         "home-manager": "home-manager",
         "neovim-nightly-overlay": "neovim-nightly-overlay",

@@ -29,6 +29,10 @@
             inputs.nixpkgs.follows = "nixpkgs";
             inputs.nix-colorizer.follows = "nix-colorizer";
         };
+        arc-kde-fork = {
+            url = "github:LambBread/arc-kde";
+            inputs.nixpkgs.follows = "nixpkgs";
+        };
     };
     outputs =
         {
@@ -42,6 +46,7 @@
             rowaita-icon-theme,
             nix-flatpak,
             neovim-nightly-overlay,
+            arc-kde-fork,
             ...
         }@inputs:
         let
@@ -58,6 +63,17 @@
                     l_white = "#${colors.l_white}";
                 }).${system};
 
+            mkArcPkg = system: colors:
+                (arc-kde-fork.lib.mkTheme {
+                    black_alt = "#${colors.black_alt}";
+                    black = "#${colors.black}";
+                    m_magenta = "#${colors.m_magenta}";
+                    magenta = "#${colors.magenta}";
+                    l_magenta = "#${colors.l_magenta}";
+                    l_white = "#${colors.l_white}";
+                    white = "#${colors.white}";
+                 }).${system};
+
             mkSystem =
                 hostname: system:
                 let
@@ -67,6 +83,7 @@
                     };
                     colors = import ./colors.nix { inherit pkgs inputs; };
                     qogir-theme-pkg = mkThemePkg system colors;
+                    arc-kde-pkg = mkArcPkg system colors;
                     nixLogo = ./res/nix-logo.png;
                     nixUwuLogo = ./res/nixuwu.png;
                 in
@@ -80,6 +97,7 @@
                             qogir-theme-pkg
                             nixLogo
                             nixUwuLogo
+                            arc-kde-pkg
                             ;
                     };
                     modules = [
@@ -98,6 +116,7 @@
                                     qogir-theme-pkg
                                     nixLogo
                                     nixUwuLogo
+                                    arc-kde-pkg
                                     ;
                             };
                             home-manager.users.${personal.SHORT_NAME} = import ./hosts/${hostname}/home.nix;

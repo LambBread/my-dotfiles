@@ -1,8 +1,8 @@
 {
     config,
-    pkgs,
     colors,
     personal,
+    arc-kde-pkg,
     ...
 }:
 let
@@ -35,7 +35,7 @@ in
         x11.enable = true;
     };
 
-    xdg.configFile."Kvantum/ArcDark".source = "${pkgs.arc-kde-theme}/share/Kvantum/ArcDark";
+    xdg.configFile."Kvantum/ArcDark".source = "${arc-kde-pkg}/share/Kvantum/ArcDark";
     xdg.configFile."Kvantum/kvantum.kvconfig".text = ''
         [General]
         theme=ArcDark
