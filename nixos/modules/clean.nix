@@ -70,4 +70,29 @@
         automatic = true;
         dates = "03:00";
     };
+
+    systemd.services.flake-update = {
+        description = "Update NixOS flake inputs";
+        wants = [ "network-online.target" ];
+        after = [ "network-online.target" ];
+        path = with pkgs; [nix git openssh];
+        serviceConfig = {
+            Type = "oneshot";
+            WorkingDirectory = "/etc/nixos";
+            User = "root";
+        };
+        script = ''
+            nix flake update
+        '';
+
+    };
+    
+    systemd.timers.flake-update = {
+        description = "Monthly NixOS flake update";
+        wantedBy = ["timers.target"];
+        timerConfig = {
+            OnCalendar = "*-*-01 00:30:00";
+            Persistent = true;
+        };
+    };
 }
