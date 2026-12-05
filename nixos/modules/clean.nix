@@ -79,7 +79,7 @@
         serviceConfig = {
             Type = "oneshot";
             WorkingDirectory = "/etc/nixos";
-            User = "root";
+            User = "${personal.SHORT_NAME}";
         };
         script = ''
             nix flake update
