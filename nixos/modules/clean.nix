@@ -75,7 +75,11 @@
         description = "Update NixOS flake inputs";
         wants = [ "network-online.target" ];
         after = [ "network-online.target" ];
-        path = with pkgs; [nix git openssh];
+        path = with pkgs; [
+            nix
+            git
+            openssh
+        ];
         serviceConfig = {
             Type = "oneshot";
             WorkingDirectory = "/etc/nixos";
@@ -86,10 +90,10 @@
         '';
 
     };
-    
+
     systemd.timers.flake-update = {
         description = "Monthly NixOS flake update";
-        wantedBy = ["timers.target"];
+        wantedBy = [ "timers.target" ];
         timerConfig = {
             OnCalendar = "*-*-01 00:30:00";
             Persistent = true;

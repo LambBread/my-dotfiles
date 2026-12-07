@@ -63,7 +63,8 @@
                     l_white = "#${colors.l_white}";
                 }).${system};
 
-            mkArcPkg = system: colors:
+            mkArcPkg =
+                system: colors:
                 (arc-kde-fork.lib.mkTheme {
                     black_alt = "#${colors.black_alt}";
                     black = "#${colors.black}";
@@ -72,7 +73,7 @@
                     l_magenta = "#${colors.l_magenta}";
                     l_white = "#${colors.l_white}";
                     white = "#${colors.white}";
-                 }).${system};
+                }).${system};
 
             mkSystem =
                 hostname: system:
@@ -86,10 +87,7 @@
                     arc-kde-pkg = mkArcPkg system colors;
                     nixLogo = ./res/nix-logo.png;
                     nixUwuLogo = ./res/nixuwu.png;
-                in
-                nixpkgs.lib.nixosSystem {
-                    inherit system;
-                    specialArgs = {
+                    sharedArgs = {
                         inherit
                             inputs
                             personal
@@ -100,6 +98,11 @@
                             arc-kde-pkg
                             ;
                     };
+                in
+                nixpkgs.lib.nixosSystem {
+                    inherit system;
+                    specialArgs = sharedArgs;
+
                     modules = [
                         ./hosts/${hostname}
                         ./modules
@@ -108,17 +111,7 @@
                             home-manager.useGlobalPkgs = true;
                             home-manager.useUserPackages = true;
                             home-manager.backupFileExtension = "bak";
-                            home-manager.extraSpecialArgs = {
-                                inherit
-                                    inputs
-                                    personal
-                                    colors
-                                    qogir-theme-pkg
-                                    nixLogo
-                                    nixUwuLogo
-                                    arc-kde-pkg
-                                    ;
-                            };
+                            home-manager.extraSpecialArgs = sharedArgs;
                             home-manager.users.${personal.SHORT_NAME} = import ./hosts/${hostname}/home.nix;
                         }
                         nixvim.nixosModules.nixvim
