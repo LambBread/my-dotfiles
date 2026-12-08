@@ -1,5 +1,10 @@
 :root {
     --tabpanel-background-color: #0c1315 !important;
+    --toolbar-field-text-color: #ece3d5 !important;
+    --toolbar-button-icon-fill: #ece3d5 !important;
+    --urlbar-input-container-border-width: 0px !important;
+    --urlbar-input-container-border-width-open: 1px !important;
+    --toolbar-field-border-color-focus: #9768b6 !important;
 }
 
  #TabsToolbar
@@ -14,6 +19,23 @@
 
 #navigator-toolbox, #sidebar-container {
   background-color: #412853 !important;
+}
+
+.urlbar-background
+{
+    background-color: #0c1315 !important;
+
+}
+
+.urlbarView-background
+{
+    background-color: #412853 !important;
+}
+
+#urlbar[focused="true"] > .urlbar-background
+{
+    background-color: #412853 !important;
+    border: 1px solid #9768b6 !important;
 }
 
 .tab-background {

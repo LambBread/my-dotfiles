@@ -7,11 +7,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796176398,
-        "narHash": "sha256-uVQ6ez3El+pM3BF29YEaN5g3qODrdHAmiNQCgM5N+EE=",
+        "lastModified": 1796696848,
+        "narHash": "sha256-C/iwpD4sbzqFR5D4v+QVjcq04ACHu8zmwdObcjDBH+4=",
         "owner": "LambBread",
         "repo": "arc-kde",
-        "rev": "1a0fd00969c27744b68f1560cf9cdeb74ef2b995",
+        "rev": "fdc9949055a95ee91ea19e51af3ab72ff6f30402",
         "type": "github"
       },
       "original": {

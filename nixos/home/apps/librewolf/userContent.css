@@ -7,7 +7,7 @@
     }
 }
 
-@-moz-document url("about:newtab"), url("about:home")
+@-moz-document url("about:newtab"), url("about:home"), url("about:privatebrowsing")
 {
     .search-wrapper, #newtab-search-container, .search-inner-wrapper
     {
