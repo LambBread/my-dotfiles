@@ -128,7 +128,11 @@ in
     xdg.portal = {
         enable = true;
         extraPortals = [ pkgs.xdg-desktop-portal-gtk ];
-        config.common.default = "*";
+        config.common = {
+            default = [ "gtk" ];
+            "org.freedesktop.impl.portal.FileChooser" = ["gtk"];
+            "org.freedesktop.impl.portal.Settings" = ["gtk"];
+        };
     };
     # Some programs need SUID wrappers, can be configured further or are
     # started in user sessions.
@@ -210,6 +214,7 @@ in
     hardware.graphics.enable32Bit = true;
     environment.sessionVariables = {
         TERMINAL = "ghostty";
+        GTK_USE_PORTAL = "1";
         # QT_QPA_PLATFORMTHEME = "kvantum";
         # QT_STYLE_OVERRIDE = "kvantum";
         # XCURSOR_THEME = "Adwaita";

@@ -10,6 +10,7 @@ let
         Appearance = {
             style = "kvantum";
             standard_dialogs = "default";
+            icon_theme = "${colors.icon_theme}";
         };
         Fonts = {
             general = "\"${colors.font},11,-1,5,50,0,0,0,0,0\"";
