@@ -2,8 +2,6 @@
     pkgs,
     inputs,
     colors,
-    qogir-theme-pkg,
-    arc-kde-pkg,
     ...
 }:
 # let
@@ -28,24 +26,11 @@
         hunspell
         hunspellDicts.en_CA
 
-        qogir-theme-pkg
-        #(inputs.qogir-theme-fork.lib.mkTheme {
-        #    black = "#${colors.black}";
-        #    red = "#${colors.red}";
-        #    magenta = "#${colors.magenta}";
-        #    l_red = "#${colors.l_red}";
-        #    l_green = "#${colors.l_green}";
-        #    l_white = "#${colors.l_white}";
-        #}).${pkgs.stdenv.hostPlatform.system}
-
-        (inputs.rowaita-icon-theme.lib.mkTheme {
-            magenta = "#${colors.magenta}";
-            l_magenta = "#${colors.l_magenta}";
-            l_white = "#${colors.l_white}";
-        }).${pkgs.stdenv.hostPlatform.system}
-
+        colors.theme_pkg
+        colors.icon_pkg
         colors.cursor_pkg
-        arc-kde-pkg
+        colors.qt_pkg
+
         libsForQt5.qtstyleplugin-kvantum
         kdePackages.qtstyleplugin-kvantum
 

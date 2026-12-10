@@ -2,33 +2,10 @@
     colors,
     ...
 }:
-let
-    # fastfetch_logos = {
-    #     nix = ./fastfetch/logos/nix.png;
-    #     nix_bi = ./fastfetch/logos/nix_bi.png;
-    #     nix_pan = ./fastfetch/logos/nix_pan.png;
-    #     nix_trans = ./fastfetch/logos/nix_trans.png;
-    # };
-    # processed_logos =
-    #     pkgs.runCommand "processed-logos"
-    #         {
-    #             nativeBuildInputs = [ pkgs.gowall ];
-    #         }
-    #         ''
-    #             mkdir -p $out
-    #             export HOME=$NIX_BUILD_TOP
-    #             mkdir -p $HOME/.config/gowall
-    #             cp ${colors.gowallTheme} $HOME/.config/gowall/config.yml
-
-    #             ${lib.concatStringsSep "\n" (
-    #                 lib.mapAttrsToList (name: path: ''
-    #                     gowall convert ${path} --output $out/${name}.png -t my-custom --preview false
-    #                 '') fastfetch_logos
-    #             )}
-    #         '';
-
-in
 {
+    programs.fastfetch = {
+        enable = true;
+    };
     xdg.configFile."fastfetch/presets/default.jsonc".text = ''
         {
           "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/dev/doc/json_schema.json",
@@ -70,78 +47,57 @@ in
         {
           "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/dev/doc/json_schema.json",
           "display": {
-              "separator": " ",
+              "separator": " │ ",
               "color":
               {
                     "keys": "95",
-                    "title": "95"
+                    "title": "95",
+                    "separator": "95",
               },
               "disableLinewrap": true
           },
-          // "logo": {
-          //       "type": "auto",
-          //       "source": "~/.config/fastfetch/logos/nix_trans.png",
-          //       "color": {
-          //           "1": "94",
-          //           "2": "96",
-          //           "3": "94",
-          //           "4": "96",
-          //           "5": "94",
-          //           "6": "96"
-          //       }
-          // },
           "modules": [
               {
                   "type": "custom",
-                  "key": "{#95}{#0}{#105}{#30}{#1}        SYSTEM         {#0}{#95}"
+                  "key": " ",
+                  "format": "{#1;95}╭────── System ──┬─────────────────────────────────────────────╮"
               },
-            "break",
             {
                 "type": "os",
-                "key": " OS      "
+                "key": "{#95}│{#95}  OS          "
             },
             {
                 "type": "host",
-                "key": " Host    "
+                "key": "{#95}│{#95}  Host        "
             },
             {
                 "type": "kernel",
-                "key": " Kernel  "
+                "key": "{#95}│{#95}  Kernel      "
             },
             {
                 "type": "packages",
-                "key": "󰆧 Packages",
+                "key": "{#95}│{#95} 󰆧 Packages    ",
                 "combined": true
             },
             {
-                "type": "terminal",
-                "key": " Terminal"
-            },
-            {
                 "type": "shell",
-                "key": " Shell   "
+                "key": "{#95}│{#95}  Shell       "
             },
             {
                 "type": "uptime",
-                "key": "󰥔 Uptime  ",
+                "key": "{#95}│{#95} 󰥔 Uptime      ",
             },
             
 
-            "break",
               {
                   "type": "custom",
-                  "key": "{#37}{#0}{#47}{#30}{#1}       HARDWARE        {#0}{#37}"
+                  "key": " ",
+                  "format": "{#1;95}├────── Hardware ┼─────────────────────────────────────────────┤"
               },
-              "break",
             
             {
-                "type": "battery",
-                "key": " Battery ",
-                "keyColor": "white"
-            },
-            {
                 "type": "memory",
-                "key": " RAM     ",
+                "key": "{#95}│{#white}  RAM         ",
                 "percent":
                 {
                     "type": ["num", "bar"]
@@ -151,7 +107,7 @@ in
             },
             {
                 "type": "swap",
-                "key": " Swap    ",
+                "key": "{#95}│{#white}  Swap        ",
                 "percent":
                 {
                     "type": ["num", "bar"]
@@ -161,7 +117,7 @@ in
             },
             {
                 "type": "disk",
-                "key": "󰋊 Disk    ",
+                "key": "{#95}│{#white} 󰋊 Disk        ",
                 "percent": {
                     "type": ["num", "bar"]
                 },
@@ -170,63 +126,77 @@ in
             },
             {
                 "type": "cpu",
-                "key": " CPU     ",
+                "key": "{#95}│{#white}  CPU         ",
                 "keyColor": "white"
             },
             {
                 "type": "gpu",
-                "key": " GPU     ",
+                "key": "{#95}│{#white}  GPU         ",
                 "format": "{name}",
                 "keyColor": "white"
             },
             {
                 "type": "display",
-                "key": "󰍹 Display ",
+                "key": "{#95}│{#white} 󰍹 Display     ",
                 "format": "{name} {width}x{height} @ {refresh-rate}Hz",
                 "keyColor": "white"
             },
-
-            "break",
-            
-              {
-                  "type": "custom",
-                  "key": "{#94}{#0}{#104}{#30}{#1}        THEME          {#0}{#94}"
-              },
-              "break",
             {
-                "type": "de",
-                "key": " DE      ",
-                "keyColor": "94"
+                "type": "battery",
+                "key": "{#95}│{#white}  Battery     ",
+                "keyColor": "white"
+            },
+
+            
+            {
+                "type": "custom",
+                "key": " ",
+                "format": "{#1;95}├────── Theme ───┼─────────────────────────────────────────────┤"
             },
             {
                 "type": "wm",
-                "key": "󱂬 WM      ",
+                "key": "{#95}│{#94} 󱂬 WM          ",
                 "keyColor": "94"
             },
             {
                 "type": "theme",
-                "key": " Theme   ",
+                "key": "{#95}│{#94}  Theme       ",
                 "keyColor": "94"
             },
             {
                 "type": "icons",
-                "key": " Icons   ",
-                "keyColor": "94"
+                "key": "{#95}│{#94}  Icons       ",
+                "keyColor": "94",
+                "format": "{icons2:43} "
             },
-            
+            {
+                "type": "font",
+                "key": "{#95}│{#94}  Font        ",
+                "keyColor": "94",
+                "format": "{combined:43} "
+            },
+            {
+                "type": "custom",
+                "key": " ",
+                "format": "{#1;95}╰────────────────┴─────────────────────────────────────────────╯"
+            },
+
             "break",
             
             {
                 "type": "custom",
-                "key": "{#38;2;${colors.hexToRgbStr "#${colors.black_alt}" ";"}} {#30} {#38;2;${colors.hexToRgbStr "#${colors.m_magenta}" ";"}} {#35} {#95} {#38;2;${colors.hexToRgbStr "#${colors.black_pink}" ";"}} {#38;2;${colors.hexToRgbStr "#${colors.pink}" ";"}} {#38;2;${colors.hexToRgbStr "#${colors.l_pink}" ";"}}"
+                "key": " ",
+                "format": "{#38;2;${colors.hexToRgbStr "#${colors.black_alt}" ";"}} {#30} {#38;2;${colors.hexToRgbStr "#${colors.m_magenta}" ";"}} {#35} {#95} {#38;2;${colors.hexToRgbStr "#${colors.black_pink}" ";"}} {#38;2;${colors.hexToRgbStr "#${colors.pink}" ";"}} {#38;2;${colors.hexToRgbStr "#${colors.l_pink}" ";"}}"
             },
             {
                 "type": "custom",
-                "key": "{#31} {#32} {#33} {#34} {#36} {#37} {#38;2;${colors.hexToRgbStr "#${colors.m_white}" ";"}}"
+                "key": " ",
+                "format": "{#31} {#32} {#33} {#34} {#36} {#37} {#38;2;${colors.hexToRgbStr "#${colors.m_white}" ";"}}"
             },
             {
                 "type": "custom",
-                "key": "{#91} {#92} {#93} {#94} {#96} {#97} {#90}"
+                "key": " ",
+                "format": "{#91} {#92} {#93} {#94} {#96} {#97} {#90}"
             }
             //{
             //    "type": "custom",

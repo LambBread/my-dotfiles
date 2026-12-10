@@ -52,29 +52,6 @@
         let
             #personal = import ./personal.nix;
 
-            mkThemePkg =
-                system: colors:
-                (qogir-theme-fork.lib.mkTheme {
-                    black = "#${colors.black}";
-                    red = "#${colors.red}";
-                    magenta = "#${colors.magenta}";
-                    l_red = "#${colors.l_red}";
-                    l_green = "#${colors.l_green}";
-                    l_white = "#${colors.l_white}";
-                }).${system};
-
-            mkArcPkg =
-                system: colors:
-                (arc-kde-fork.lib.mkTheme {
-                    black_alt = "#${colors.black_alt}";
-                    black = "#${colors.black}";
-                    m_magenta = "#${colors.m_magenta}";
-                    magenta = "#${colors.magenta}";
-                    l_magenta = "#${colors.l_magenta}";
-                    l_white = "#${colors.l_white}";
-                    white = "#${colors.white}";
-                }).${system};
-
             mkSystem =
                 hostname: system:
                 let
@@ -83,19 +60,11 @@
                         DESK_NAME = hostname;
                     };
                     colors = import ./colors.nix { inherit pkgs inputs; };
-                    qogir-theme-pkg = mkThemePkg system colors;
-                    arc-kde-pkg = mkArcPkg system colors;
-                    nixLogo = ./res/nix-logo.png;
-                    nixUwuLogo = ./res/nixuwu.png;
                     sharedArgs = {
                         inherit
                             inputs
                             personal
                             colors
-                            qogir-theme-pkg
-                            nixLogo
-                            nixUwuLogo
-                            arc-kde-pkg
                             ;
                     };
                 in

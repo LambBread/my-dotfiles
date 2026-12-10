@@ -103,6 +103,8 @@
         --prettylights-syntax-string: #cfb793 !important;
         --prettylights-syntax-keyword: #bc9ed0 !important;
         --prettylights-syntax-entity: #ff00ff !important;
+        --prettylights-syntax-entityTag: #9fd356 !important;
+        --prettylights-syntax-comment: #ff00ff !important;
         --diffBlob-additionNum-bgColor: #9fd35673 !important;
         --diffBlob-deletionNum-bgColor: #f085334d !important;
 

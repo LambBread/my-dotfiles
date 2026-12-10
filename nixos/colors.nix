@@ -78,13 +78,66 @@ rec {
     theme = "Qogir-Dark";
     icon_theme = "Rowaita-Lavender-Dark";
     cursor_theme = "Simp1e-Adw-Dark";
+    qt_theme = "ArcDark";
+    theme_pkg =
+        (inputs.qogir-theme-fork.lib.mkTheme {
+            black = "#${black}";
+            red = "#${red}";
+            magenta = "#${magenta}";
+            l_red = "#${l_red}";
+            l_green = "#${l_green}";
+            l_white = "#${l_white}";
+        }).${pkgs.stdenv.hostPlatform.system};
+    icon_pkg =
+        (inputs.rowaita-icon-theme.lib.mkTheme {
+            magenta = "#${magenta}";
+            l_magenta = "#${l_magenta}";
+            l_white = "#${l_white}";
+        }).${pkgs.stdenv.hostPlatform.system};
     cursor_pkg = pkgs.simp1e-cursors;
+    qt_pkg =
+        (inputs.arc-kde-fork.lib.mkTheme {
+            black_alt = "#${black_alt}";
+            black = "#${black}";
+            m_magenta = "#${m_magenta}";
+            magenta = "#${magenta}";
+            l_magenta = "#${l_magenta}";
+            l_white = "#${l_white}";
+            white = "#${white}";
+        }).${pkgs.stdenv.hostPlatform.system};
     font = "MonaspiceAr Nerd Font Mono";
     emoji_font = "Noto Color Emoji";
     window_gap = 12;
     corner_radius = 12;
     border_width = 2;
     bar_width = 32;
+    nixLogo = ./res/nix-logo.png;
+    nixUwuLogo = ./res/nixuwu.png;
+    backgroundImg = pkgs.fetchurl {
+        # https://www.reddit.com/r/VaporwaveAesthetics/comments/1t9j5ya/blue_city/
+        # url = "https://i.redd.it/szhyd7ryld0h1.png";
+        # sha256 = "1dgsza18k6n5jjkphzzwyrg3sqdy1ln6smnvh724x15n9yflx9ff";
+
+        # https://www.reddit.com/r/wallpapers/comments/1w3h8ik/starry_sky_2560x1440/
+        url = "https://i.redd.it/liz4vv6ybqmh1.jpeg";
+        hash = "sha256-VmrZZLi8wRW14kL7nCcmr7uCn0567ZIpv39u/H/oHBI=";
+
+        # https://www.reddit.com/r/wallpapers/comments/1vmryqi/reflection_of_a_thousand_blossoms/
+        # url = "https://i.redd.it/bmlzwcuym0jh1.jpeg";
+        # sha256 = "sha256-xkC47XmheqYp8kIyixn+3WFIkGW2AP5jSfUNRa+ZrZs=";
+    };
+
+    processedBackground =
+        pkgs.runCommand "processed-background.png"
+            {
+                nativeBuildInputs = [ pkgs.gowall ];
+            }
+            ''
+                export HOME=$NIX_BUILD_TOP
+                mkdir -p $HOME/.config/gowall
+                cp ${gowallTheme} $HOME/.config/gowall/config.yml
+                gowall convert ${backgroundImg} --output $out -t my-custom --preview false
+            '';
     gowallTheme = pkgs.writeText "gowall-config.yml" ''
         themes:
           - name: "my-custom"
