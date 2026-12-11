@@ -64,28 +64,34 @@
               },
             {
                 "type": "os",
-                "key": "{#95}│{#95}  OS          "
+                "key": "{#95}│{#95}  OS          ",
+                "format": "{pretty-name} {arch}\u001b[111G{#95}│"
             },
             {
                 "type": "host",
-                "key": "{#95}│{#95}  Host        "
+                "key": "{#95}│{#95}  Host        ",
+                "format": "{name}\u001b[111G{#95}│"
             },
             {
                 "type": "kernel",
-                "key": "{#95}│{#95}  Kernel      "
+                "key": "{#95}│{#95}  Kernel      ",
+                "format": "{sysname} {release}\u001b[111G{#95}│"
             },
             {
                 "type": "packages",
                 "key": "{#95}│{#95} 󰆧 Packages    ",
+                "format": "{nix-all} (nix), {flatpak-all} (flatpak)\u001b[111G{#95}│",
                 "combined": true
             },
             {
                 "type": "shell",
-                "key": "{#95}│{#95}  Shell       "
+                "key": "{#95}│{#95}  Shell       ",
+                "format": "{pretty-name} {version}\u001b[111G{#95}│"
             },
             {
                 "type": "uptime",
                 "key": "{#95}│{#95} 󰥔 Uptime      ",
+                "format": "{formatted}\u001b[111G{#95}│"
             },
             
 
@@ -102,7 +108,7 @@
                 {
                     "type": ["num", "bar"]
                 },
-                "format": "{percentage-bar}",
+                "format": "{percentage-bar}\u001b[111G{#95}│",
                 "keyColor": "white"
             },
             {
@@ -112,7 +118,7 @@
                 {
                     "type": ["num", "bar"]
                 },
-                "format": "{percentage-bar}",
+                "format": "{percentage-bar}\u001b[111G{#95}│",
                 "keyColor": "white"
             },
             {
@@ -121,24 +127,25 @@
                 "percent": {
                     "type": ["num", "bar"]
                 },
-                "format": "{size-percentage-bar} {mountpoint} ({filesystem})",
+                "format": "{size-percentage-bar} {mountpoint} ({filesystem})\u001b[111G{#95}│",
                 "keyColor": "white"
             },
             {
                 "type": "cpu",
                 "key": "{#95}│{#white}  CPU         ",
-                "keyColor": "white"
+                "keyColor": "white",
+                "format": "{name} @ {freq-max}\u001b[111G{#95}│"
             },
             {
                 "type": "gpu",
                 "key": "{#95}│{#white}  GPU         ",
-                "format": "{name}",
+                "format": "{name}\u001b[111G{#95}│",
                 "keyColor": "white"
             },
             {
                 "type": "display",
                 "key": "{#95}│{#white} 󰍹 Display     ",
-                "format": "{name} {width}x{height} @ {refresh-rate}Hz",
+                "format": "{name} {width}x{height} @ {refresh-rate}Hz\u001b[111G{#95}│",
                 "keyColor": "white"
             },
             {
@@ -156,24 +163,26 @@
             {
                 "type": "wm",
                 "key": "{#95}│{#94} 󱂬 WM          ",
-                "keyColor": "94"
+                "keyColor": "94",
+                "format": "{pretty-name} ({protocol-name})\u001b[111G{#95}│"
             },
             {
                 "type": "theme",
                 "key": "{#95}│{#94}  Theme       ",
-                "keyColor": "94"
+                "keyColor": "94",
+                "format": "{theme1}, {theme2}\u001b[111G{#95}│"
             },
             {
                 "type": "icons",
                 "key": "{#95}│{#94}  Icons       ",
                 "keyColor": "94",
-                "format": "{icons2:43} "
+                "format": "{icons2:43} \u001b[111G{#95}│"
             },
             {
                 "type": "font",
                 "key": "{#95}│{#94}  Font        ",
                 "keyColor": "94",
-                "format": "{combined:43} "
+                "format": "{combined:43} \u001b[111G{#95}│"
             },
             {
                 "type": "custom",
