@@ -93,6 +93,7 @@ rec {
             magenta = "#${magenta}";
             l_magenta = "#${l_magenta}";
             l_white = "#${l_white}";
+            black_alt = "#${black_alt}";
         }).${pkgs.stdenv.hostPlatform.system};
     cursor_pkg = pkgs.simp1e-cursors;
     qt_pkg =

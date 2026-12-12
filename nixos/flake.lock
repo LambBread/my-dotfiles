@@ -256,11 +256,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1791504429,
-        "narHash": "sha256-nS+Jfc0UbmswK3Pp4fwitFEHhI+fxgcX9MHJ8Nu8RXs=",
+        "lastModified": 1797042175,
+        "narHash": "sha256-mkFMLCOIFLFXOemhjm5rEGEGHvHHh50WffKjTcVlmQ8=",
         "owner": "LambBread",
         "repo": "rowaita-icon-theme",
-        "rev": "0b7b435709e97541de334963f9f46b4bdeaa1b8b",
+        "rev": "bdcb9a9456a065273667d25cbeccbedb03f23984",
         "type": "github"
       },
       "original": {
