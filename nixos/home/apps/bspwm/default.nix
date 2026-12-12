@@ -32,7 +32,7 @@ let
             pgrep -x greenclip || greenclip daemon &
             pkill conky
             (sleep 5; xdo lower -N Conky) &
-            ~/.config/sxhkd/polybarlaunch.sh
+            pgrep -x polybar || ~/.config/sxhkd/polybarlaunch.sh
             feh --bg-fill ~/Pictures/wallpaper/wallpaper.png
             nm-applet &
             protonvpn connect &
@@ -62,7 +62,7 @@ let
             pgrep -x greenclip || greenclip daemon &
             pkill conky
             (sleep 5; xdo lower -N Conky) &
-            ~/.config/sxhkd/polybarlaunch.sh
+            pgrep -x polybar || ~/.config/sxhkd/polybarlaunch.sh
             feh --bg-fill ~/Pictures/wallpaper/wallpaper.png
             nm-applet &
         '';

@@ -124,8 +124,10 @@
             appId = "io.github.Bowserinator.LSPaint";
             sha256 = "sha256-Y549q/DpS8VVzIKortBFuJSebM+sfPRjSpiEd5hxU8Y=";
             bundle = "${pkgs.fetchurl {
-                url = "https://github.com/Bowserinator/ls-paint/releases/download/v.0.1.1/LS_Paint-0.1.1-x86_64.flatpak";
-                sha256 = "sha256-Y549q/DpS8VVzIKortBFuJSebM+sfPRjSpiEd5hxU8Y=";
+                #url = "https://github.com/Bowserinator/ls-paint/releases/download/v.0.1.1/LS_Paint-0.1.1-x86_64.flatpak";
+                #sha256 = "sha256-Y549q/DpS8VVzIKortBFuJSebM+sfPRjSpiEd5hxU8Y=";
+                url = "https://github.com/Bowserinator/ls-paint/releases/download/v0.2.1/LS_Paint-0.2.1-x86_64.flatpak";
+                sha256 = "sha256-89SvDa7bUwPfs/f1ZM7tgdLJqZ2Tpzl2uV43kFnxzbk=";
             }}";
         }
     ];

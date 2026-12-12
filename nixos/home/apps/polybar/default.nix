@@ -138,7 +138,7 @@ in
         font-3 = "${colors.font}:size=6"
         font-4 = "${colors.emoji_font}:size=18:scale=8;2"
         font-5 = "${colors.font}:size=24:weight=bold;5"
-        modules-center = xwindow weather bspwm
+        modules-center = weather bspwm
         underline-size = 2
         padding = 2
         height = ${toString colors.bar_width}
