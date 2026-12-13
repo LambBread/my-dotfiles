@@ -159,6 +159,11 @@ rec {
               - "#${l_pink}"
               - "#${pink}"'';
 
+    discordCss = builtins.replaceStrings ["MonaspiceAr Nerd Font Mono"
+        "0c1315" "412853" "9768b5" "9768b6" "bc9ed0" "ece3d5" "cfb793" "d07271" "16px"] 
+        ["${font}" "${black_alt}" "${black}" "${m_magenta}" 
+        "${magenta}" "${l_magenta}" "${l_white}" "${white}" "${l_red}" "${toString corner_radius}px"] (builtins.readFile ./res/discord.css);
+
     hexMap = {
         "0" = 0;
         "1" = 1;

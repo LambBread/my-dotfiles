@@ -61,7 +61,7 @@
                         "cfb793"
                         "bc9ed0"
                         "d07271"
-                        "16px"
+                        "discordCss"
                         "6ba1db"
                         "9fd356"
                         "e0de4b"
@@ -84,7 +84,7 @@
                         "${colors.white}"
                         "${colors.l_magenta}"
                         "${colors.l_red}"
-                        "${toString colors.corner_radius}px"
+                        colors.discordCss
                         "${colors.l_blue}"
                         "${colors.l_green}"
                         "${colors.l_yellow}"

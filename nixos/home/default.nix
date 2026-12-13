@@ -49,6 +49,12 @@
         ${config.home.homeDirectory}/Pictures/wallpaper/wallpaper.png
     '';
 
+    programs.vesktop = {
+        enable = true;
+        vencord.settings.useQuickCss = true;
+    };
+    xdg.configFile."vesktop/settings/quickCss.css".text = colors.discordCss;
+
     services.gnome-keyring = {
         enable = true;
         components = [
