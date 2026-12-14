@@ -131,6 +131,15 @@
                 "keyColor": "white"
             },
             {
+                "type": "battery",
+                "key": "{#95}│{#white}  Battery     ",
+                "keyColor": "white",
+                "percent": {
+                    "type": ["num", "bar"]
+                },
+                "format": "{capacity-bar}\u001b[111G{#95}│"
+            },
+            {
                 "type": "cpu",
                 "key": "{#95}│{#white}  CPU         ",
                 "keyColor": "white",
@@ -146,11 +155,6 @@
                 "type": "display",
                 "key": "{#95}│{#white} 󰍹 Display     ",
                 "format": "{name} {width}x{height} @ {refresh-rate}Hz\u001b[111G{#95}│",
-                "keyColor": "white"
-            },
-            {
-                "type": "battery",
-                "key": "{#95}│{#white}  Battery     ",
                 "keyColor": "white"
             },
 
