@@ -49,11 +49,13 @@
         ${config.home.homeDirectory}/Pictures/wallpaper/wallpaper.png
     '';
 
-    programs.vesktop = {
+    programs.equibop = {
         enable = true;
-        vencord.settings.useQuickCss = true;
+        equicord.settings = {
+            useQuickCss = true;
+        };
     };
-    xdg.configFile."vesktop/settings/quickCss.css".text = colors.discordCss;
+    xdg.configFile."equibop/settings/quickCss.css".text = colors.discordCss;
 
     services.gnome-keyring = {
         enable = true;

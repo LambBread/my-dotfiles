@@ -46,6 +46,7 @@
             nvim-autopairs.enable = true;
             todo-comments.enable = true;
             lspconfig.enable = true;
+            cord.enable = true;
             blink-cmp = {
                 enable = true;
                 settings = {
