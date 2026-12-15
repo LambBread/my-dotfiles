@@ -76,7 +76,7 @@ These are my NixOS dotfiles for a riced bspwm setup.
 
 3. Replace the `hardware-configuration.nix` in `nixos/hosts/` with your `/etc/nixos/hardware-configuration.nix`.
 
-4. Make a file in `~/.dotfiles/nixos/` named `personal.nix`.
+4. Make a file in `~/.dotfiles/ ` named `personal.nix`.
 
 Example:
 
@@ -97,15 +97,15 @@ Example:
 }
 ```
 
-5. Delete or move `/etc/nixos` and symlink `~/.dotfiles/nixos/` to `/etc/nixos`.
+5. Delete or move `/etc/nixos` and symlink `~/.dotfiles/` to `/etc/nixos`.
 
 6. Modify any user or system specific details.
 
 7. Add `personal.nix` to Git using `--intent-to-add`.
 
 ```bash
-git add -N -f nixos/personal.nix
-git update-index --skip-worktree nixos/personal.nix
+git add -N -f personal.nix
+git update-index --skip-worktree personal.nix
 ```
 
 8. Run `sudo nixos-rebuild switch --flake /etc/nixos/#desktop`, or if on laptop, 

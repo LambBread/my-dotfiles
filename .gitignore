@@ -6,5 +6,5 @@ temp-*
 result
 *.qcow2
 
-nixos/personal.nix
+personal.nix
 TODO.md
