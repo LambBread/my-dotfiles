@@ -1,5 +1,5 @@
 {
-    colors,
+    theme,
     ...
 }:
 {
@@ -15,22 +15,22 @@
                 "Rowaita-Lavender-Dark"
             ]
             [
-                "${colors.black}"
-                "${colors.magenta}"
-                "${colors.l_white}"
-                "border-radius: ${toString colors.corner_radius}px"
-                "${colors.font}"
-                "${colors.icon_theme}"
+                "${theme.colors.black}"
+                "${theme.colors.magenta}"
+                "${theme.colors.l_white}"
+                "border-radius: ${toString theme.corner_radius}px"
+                "${theme.font}"
+                "${theme.icon_theme}"
             ]
             (builtins.readFile ./config.rasi);
     services.dunst = {
         enable = true;
         settings = {
             global = {
-                icon_theme = "${colors.icon_theme}";
+                icon_theme = "${theme.icon_theme}";
                 enable_recursive_icon_lookup = true;
-                background = "#${colors.black}";
-                font = "${colors.font} 11";
+                background = "#${theme.colors.black}";
+                font = "${theme.font} 12";
                 frame_width = 0;
                 sort = true;
                 padding = 6;

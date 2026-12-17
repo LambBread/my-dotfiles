@@ -1,5 +1,5 @@
 {
-    colors,
+    theme,
     personal,
     ...
 }:
@@ -81,18 +81,18 @@ in
         inherit monitors;
         inherit extraConfigEarly;
         settings = {
-            border_width = colors.border_width;
-            window_gap = colors.window_gap;
+            border_width = theme.border_width;
+            window_gap = theme.window_gap;
             split_ratio = 0.5;
             borderless_monocle = true;
             gapless_monocle = false;
             automatic_scheme = "longest_side";
             pointer_follows_focus = true;
-            presel_feedback_color = "#${colors.white}";
-            focused_border_color = "#${colors.l_pink}";
-            normal_border_color = "#${colors.l_black}";
-            active_border_color = "#${colors.magenta}";
-            urgent_border_color = "#${colors.l_red}";
+            presel_feedback_color = "#${theme.colors.white}";
+            focused_border_color = "#${theme.colors.l_pink}";
+            normal_border_color = "#${theme.colors.l_black}";
+            active_border_color = "#${theme.colors.magenta}";
+            urgent_border_color = "#${theme.colors.l_red}";
         };
         rules = {
 
@@ -109,7 +109,7 @@ in
         };
         extraConfig = ''
             bspc config -m ${builtins.elemAt personal.MONITORS 0} top_padding ${
-                toString (colors.bar_width + colors.window_gap)
+                toString (theme.bar_width + theme.window_gap)
             }
             notify-send "bspwm" "Configuration loaded";
         '';

@@ -1,4 +1,4 @@
-{ colors, ... }:
+{ theme, ... }:
 {
     services.displayManager = {
         defaultSession = "none+bspwm";
@@ -8,14 +8,14 @@
 
         displayManager.lightdm = {
             enable = true;
-            background = "${colors.processedBackground}";
+            background = "${theme.resources.processedBackground}";
             greeters.gtk = {
                 enable = true;
-                theme.name = "${colors.theme}";
-                iconTheme.name = "${colors.icon_theme}";
-                cursorTheme.name = "${colors.cursor_theme}";
+                theme.name = "${theme.gtk_theme}";
+                iconTheme.name = "${theme.icon_theme}";
+                cursorTheme.name = "${theme.cursor_theme}";
                 extraConfig = ''
-                    font-name = ${colors.font} 12
+                    font-name = ${theme.font} 12
                     clock-format = %Y-%m-%d %H:%M:%S
                 '';
             };

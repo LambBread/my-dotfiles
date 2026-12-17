@@ -1,6 +1,6 @@
 {
     pkgs,
-    colors,
+    theme,
     personal,
     ...
 }:
@@ -73,7 +73,7 @@
     # nix.settings.auto-optimise-store = true;
 
     systemd.tmpfiles.rules = [
-        "L+ /srv/background.png - - - - ${colors.processedBackground}"
+        "L+ /srv/background.png - - - - ${theme.resources.processedBackground}"
     ];
 
     xdg.portal = {

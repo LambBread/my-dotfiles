@@ -1,7 +1,7 @@
 {
     pkgs,
     inputs,
-    colors,
+    theme,
     ...
 }:
 # let
@@ -26,10 +26,10 @@
         hunspell
         hunspellDicts.en_CA
 
-        colors.theme_pkg
-        colors.icon_pkg
-        colors.cursor_pkg
-        colors.qt_pkg
+        theme.gtk_theme_pkg
+        theme.icon_theme_pkg
+        theme.cursor_theme_pkg
+        theme.qt_theme_pkg
 
         libsForQt5.qtstyleplugin-kvantum
         kdePackages.qtstyleplugin-kvantum
@@ -84,8 +84,8 @@
 
     ];
     fonts.packages = with pkgs; [
-        nerd-fonts.monaspace
-        noto-fonts-color-emoji
+        theme.font_pkg
+        theme.emoji_font_pkg
         corefonts
     ];
     programs.thunar = {
@@ -143,7 +143,7 @@
             ];
         };
         Environment = {
-            GTK_THEME = "${colors.theme}";
+            GTK_THEME = "${theme.gtk_theme}";
         };
     };
 

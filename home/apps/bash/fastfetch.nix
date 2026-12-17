@@ -1,5 +1,5 @@
 {
-    colors,
+    theme,
     ...
 }:
 {
@@ -199,12 +199,12 @@
             {
                 "type": "custom",
                 "key": " ",
-                "format": "{#38;2;${colors.hexToRgbStr "#${colors.black_alt}" ";"}} {#30} {#38;2;${colors.hexToRgbStr "#${colors.m_magenta}" ";"}} {#35} {#95} {#38;2;${colors.hexToRgbStr "#${colors.black_pink}" ";"}} {#38;2;${colors.hexToRgbStr "#${colors.pink}" ";"}} {#38;2;${colors.hexToRgbStr "#${colors.l_pink}" ";"}}"
+                "format": "{#38;2;${theme.utils.hexToRgbStr "#${theme.colors.black_alt}" ";"}} {#30} {#38;2;${theme.utils.hexToRgbStr "#${theme.colors.m_magenta}" ";"}} {#35} {#95} {#38;2;${theme.utils.hexToRgbStr "#${theme.colors.pink}" ";"}} {#38;2;${theme.utils.hexToRgbStr "#${theme.colors.l_pink}" ";"}}"
             },
             {
                 "type": "custom",
                 "key": " ",
-                "format": "{#31} {#32} {#33} {#34} {#36} {#37} {#38;2;${colors.hexToRgbStr "#${colors.m_white}" ";"}}"
+                "format": "{#31} {#32} {#33} {#34} {#36} {#37} {#38;2;${theme.utils.hexToRgbStr "#${theme.colors.m_white}" ";"}}"
             },
             {
                 "type": "custom",
@@ -213,7 +213,7 @@
             }
             //{
             //    "type": "custom",
-            //    "key": "{#38;2;${colors.hexToRgbStr "#${colors.black_alt}" ";"}}"
+            //    "key": "{#38;2;${theme.utils.hexToRgbStr "#${theme.colors.black_alt}" ";"}}"
             //}
           ]
         }

@@ -1,5 +1,5 @@
 {
-    colors,
+    theme,
     ...
 }:
 {
@@ -11,43 +11,43 @@
         enable = true;
         themes = {
             my-custom = {
-                background = "${colors.black}";
-                foreground = "${colors.l_white}";
-                cursor-color = "${colors.l_magenta}";
-                selection-background = "${colors.black}";
-                selection-foreground = "${colors.l_white}";
+                background = "${theme.colors.black}";
+                foreground = "${theme.colors.l_white}";
+                cursor-color = "${theme.colors.l_pink}";
+                selection-background = "${theme.colors.black}";
+                selection-foreground = "${theme.colors.l_white}";
                 palette = [
-                    "0=${colors.black}"
-                    "1=${colors.red}"
-                    "2=${colors.green}"
-                    "3=${colors.yellow}"
-                    "4=${colors.blue}"
-                    "5=${colors.magenta}"
-                    "6=${colors.cyan}"
-                    "7=${colors.white}"
-                    "8=${colors.l_black}"
-                    "9=${colors.l_red}"
-                    "10=${colors.l_green}"
-                    "11=${colors.l_yellow}"
-                    "12=${colors.l_blue}"
-                    "13=${colors.l_magenta}"
-                    "14=${colors.l_cyan}"
-                    "15=${colors.l_white}"
+                    "0=${theme.colors.black}"
+                    "1=${theme.colors.red}"
+                    "2=${theme.colors.green}"
+                    "3=${theme.colors.yellow}"
+                    "4=${theme.colors.blue}"
+                    "5=${theme.colors.magenta}"
+                    "6=${theme.colors.cyan}"
+                    "7=${theme.colors.white}"
+                    "8=${theme.colors.l_black}"
+                    "9=${theme.colors.l_red}"
+                    "10=${theme.colors.l_green}"
+                    "11=${theme.colors.l_yellow}"
+                    "12=${theme.colors.l_blue}"
+                    "13=${theme.colors.l_magenta}"
+                    "14=${theme.colors.l_cyan}"
+                    "15=${theme.colors.l_white}"
                 ];
             };
         };
         settings = {
-            font-family = "${colors.font}";
-            font-family-bold = "${colors.font}";
-            font-family-italic = "${colors.font}";
-            font-family-bold-italic = "${colors.font}";
+            font-family = "${theme.font}";
+            font-family-bold = "${theme.font}";
+            font-family-italic = "${theme.font}";
+            font-family-bold-italic = "${theme.font}";
             font-size = 12;
             working-directory = "home";
             window-inherit-working-directory = false;
             background-opacity = 0.67;
             window-decoration = "server";
-            window-padding-x = builtins.floor (1.5 * colors.window_gap);
-            window-padding-y = builtins.floor (1.5 * colors.window_gap);
+            window-padding-x = builtins.floor (1.5 * theme.window_gap);
+            window-padding-y = builtins.floor (1.5 * theme.window_gap);
 
             custom-shader = [
                 "shaders/cursor_warp.glsl"

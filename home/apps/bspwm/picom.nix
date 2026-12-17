@@ -1,5 +1,5 @@
 {
-    colors,
+    theme,
     ...
 }:
 {
@@ -97,14 +97,14 @@
             shadow-radius = 35;
             frame-opacity = 0.8;
             inactive-opacity-override = false;
-            corner-radius = colors.corner_radius;
+            corner-radius = theme.corner_radius;
             round-borders = 1;
             rounded-corners-exclude = [
                 "window_type = 'desktop'"
                 #"class_g = 'Polybar'"
             ];
             corner-radius-rules = [
-                "${toString (2 * colors.corner_radius)}:class_g = 'Conky'"
+                "${toString (2 * theme.corner_radius)}:class_g = 'Conky'"
             ];
             blur-method = "dual_kawase";
             blur-strength = 10;

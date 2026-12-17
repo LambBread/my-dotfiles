@@ -59,12 +59,12 @@
                     personal = import ./personal.nix // {
                         DESK_NAME = hostname;
                     };
-                    colors = import ./colors.nix { inherit pkgs inputs; };
+                    theme = import ./theme.nix { inherit pkgs inputs; };
                     sharedArgs = {
                         inherit
                             inputs
                             personal
-                            colors
+                            theme
                             ;
                     };
                 in

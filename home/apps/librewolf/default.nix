@@ -1,7 +1,7 @@
 {
     pkgs,
     inputs,
-    colors,
+    theme,
     ...
 }:
 {
@@ -41,12 +41,12 @@
                 builtins.replaceStrings
                     [ "412853" "9768b6" "bc9ed0" "9768b5" "ece3d5" "0c1315" ]
                     [
-                        "${colors.black}"
-                        "${colors.magenta}"
-                        "${colors.l_magenta}"
-                        "${colors.m_magenta}"
-                        "${colors.l_white}"
-                        "${colors.black_alt}"
+                        "${theme.colors.black}"
+                        "${theme.colors.magenta}"
+                        "${theme.colors.l_magenta}"
+                        "${theme.colors.m_magenta}"
+                        "${theme.colors.l_white}"
+                        "${theme.colors.black_alt}"
                     ]
                     (builtins.readFile ./userChrome.css);
 
@@ -76,27 +76,27 @@
                         "770077"
                     ]
                     [
-                        "${colors.magenta}"
-                        "${colors.black}"
-                        "${colors.font}"
-                        "${colors.black_alt}"
-                        "${colors.l_white}"
-                        "${colors.white}"
-                        "${colors.l_magenta}"
-                        "${colors.l_red}"
-                        colors.discordCss
-                        "${colors.l_blue}"
-                        "${colors.l_green}"
-                        "${colors.l_yellow}"
-                        "${colors.m_magenta}"
-                        "${colors.blue}"
-                        "${colors.green}"
-                        "${colors.red}"
-                        "${colors.m_white}"
-                        "${colors.l_pink}"
-                        "${colors.l_cyan}"
-                        "${colors.pink}"
-                        "${colors.black_pink}"
+                        "${theme.colors.magenta}"
+                        "${theme.colors.black}"
+                        "${theme.font}"
+                        "${theme.colors.black_alt}"
+                        "${theme.colors.l_white}"
+                        "${theme.colors.white}"
+                        "${theme.colors.l_magenta}"
+                        "${theme.colors.l_red}"
+                        theme.resources.discordCss
+                        "${theme.colors.l_blue}"
+                        "${theme.colors.l_green}"
+                        "${theme.colors.l_yellow}"
+                        "${theme.colors.m_magenta}"
+                        "${theme.colors.blue}"
+                        "${theme.colors.green}"
+                        "${theme.colors.red}"
+                        "${theme.colors.m_white}"
+                        "${theme.colors.l_pink}"
+                        "${theme.colors.l_cyan}"
+                        "${theme.colors.pink}"
+                        "${theme.colors.black_pink}"
                     ]
                     (builtins.readFile ./userContent.css);
 

@@ -1,5 +1,5 @@
 {
-    colors,
+    theme,
     personal,
     ...
 }:
@@ -9,16 +9,16 @@ let
     desktop = rec {
         right-modules = "temperature cpu filesystem memory";
         left-modules = "network proton-status tray pulseaudio bluetooth-battery";
-        width = (1920 - (2 * colors.window_gap)); # 1920 - 24
+        width = (1920 - (2 * theme.window_gap)); # 1920 - 24
         interface-type = "wired";
         label-connected = "%{T3}󰈀%{T1} %local_ip%";
         format-connected = "";
         disconnected-symbol = "󰈂";
         leftWidth = 500;
-        centerOffset = ((leftWidth + colors.window_gap) + (width - rightWidth) - centerWidth) / 2;
+        centerOffset = ((leftWidth + theme.window_gap) + (width - rightWidth) - centerWidth) / 2;
         #flyOffset =
         #    (colors.window_gap + leftWidth) - (((flyWidth - centerOffset + colors.window_gap + leftWidth)) / 2);
-        flyOffset = (colors.window_gap);
+        flyOffset = (theme.window_gap);
         flyTwoOffset = (width - rightWidth);
         #flyTwoOffset =
         #    (centerOffset + centerWidth) + ((width - rightWidth - centerOffset - centerWidth - flyWidth) / 2);
@@ -26,14 +26,14 @@ let
     laptop = rec {
         right-modules = "battery cpu filesystem memory";
         left-modules = "network proton-status tray pulseaudio bluetooth-battery";
-        width = (1366 - (2 * colors.window_gap)); # 1366 - 24
+        width = (1366 - (2 * theme.window_gap)); # 1366 - 24
         interface-type = "wireless";
         label-connected = "%local_ip%";
         format-connected = "format-connected = %{T3}<ramp-signal>%{T1} <label-connected>";
         disconnected-symbol = "󰤮";
         leftWidth = 450;
-        centerOffset = ((leftWidth + colors.window_gap) + (width - rightWidth) - centerWidth) / 2;
-        flyOffset = (colors.window_gap);
+        centerOffset = ((leftWidth + theme.window_gap) + (width - rightWidth) - centerWidth) / 2;
+        flyOffset = (theme.window_gap);
         flyTwoOffset = (width - rightWidth);
         #flyOffset =
         #    (colors.window_gap + leftWidth) - (((flyWidth - centerOffset + colors.window_gap + leftWidth)) / 2);
@@ -49,104 +49,104 @@ in
         [bar/center]
         background = ''${colors.black}
         foreground = ''${colors.l-white}
-        font-0 = "${colors.font}:size=10:weight=bold"
-        font-1 = "${colors.font}:size=18:weight=bold;3"
-        font-2 = "${colors.font}:size=14:weight=bold;2"
-        font-3 = "${colors.font}:size=6"
-        font-4 = "Noto Color Emoji:size=18:scale=8;2"
-        font-5 = "${colors.font}:size=24:weight=bold;5"
+        font-0 = "${theme.font}:size=10:weight=bold"
+        font-1 = "${theme.font}:size=18:weight=bold;3"
+        font-2 = "${theme.font}:size=14:weight=bold;2"
+        font-3 = "${theme.font}:size=6"
+        font-4 = "${theme.emoji_font}:size=18:scale=8;2"
+        font-5 = "${theme.font}:size=24:weight=bold;5"
         modules-center = date
         underline-size = 2
         padding = 2
-        height = ${toString colors.bar_width}
+        height = ${toString theme.bar_width}
         width = ${toString centerWidth}
         module-margin-left = 1
         module-margin-right = 1
-        radius = ${toString colors.corner_radius}
-        offset-y = ${toString colors.window_gap}
+        radius = ${toString theme.corner_radius}
+        offset-y = ${toString theme.window_gap}
         offset-x = ${toString selectedConfig.centerOffset}
         # (leftWidth + window_gap + width - rightWidth) - centerWidth / 2 -
 
         [bar/left]
         background = ''${colors.black}
         foreground = ''${colors.l-white}
-        font-0 = "${colors.font}:size=10:weight=bold"
-        font-1 = "${colors.font}:size=18:weight=bold;3"
-        font-2 = "${colors.font}:size=14:weight=bold;2"
-        font-3 = "${colors.font}:size=6"
-        font-4 = "Noto Color Emoji:size=18:scale=8;2"
-        font-5 = "${colors.font}:size=24:weight=bold;5"
+        font-0 = "${theme.font}:size=10:weight=bold"
+        font-1 = "${theme.font}:size=18:weight=bold;3"
+        font-2 = "${theme.font}:size=14:weight=bold;2"
+        font-3 = "${theme.font}:size=6"
+        font-4 = "${theme.emoji_font}:size=18:scale=8;2"
+        font-5 = "${theme.font}:size=24:weight=bold;5"
         modules-center = ${selectedConfig.left-modules}
         underline-size = 2
         padding = 2
-        height = ${toString colors.bar_width}
+        height = ${toString theme.bar_width}
         width = ${toString selectedConfig.leftWidth}
         module-margin-left = 1
         module-margin-right = 1
-        radius = ${toString colors.corner_radius}
-        offset-y = ${toString colors.window_gap}
-        offset-x = ${toString colors.window_gap}
+        radius = ${toString theme.corner_radius}
+        offset-y = ${toString theme.window_gap}
+        offset-x = ${toString theme.window_gap}
 
         [bar/right]
         background = ''${colors.black}
         foreground = ''${colors.l-white}
-        font-0 = "${colors.font}:size=10:weight=bold"
-        font-1 = "${colors.font}:size=18:weight=bold;3"
-        font-2 = "${colors.font}:size=14:weight=bold;2"
-        font-3 = "${colors.font}:size=6"
-        font-4 = "Noto Color Emoji:size=18:scale=8;2"
-        font-5 = "${colors.font}:size=24:weight=bold;5"
+        font-0 = "${theme.font}:size=10:weight=bold"
+        font-1 = "${theme.font}:size=18:weight=bold;3"
+        font-2 = "${theme.font}:size=14:weight=bold;2"
+        font-3 = "${theme.font}:size=6"
+        font-4 = "${theme.emoji_font}:size=18:scale=8;2"
+        font-5 = "${theme.font}:size=24:weight=bold;5"
         modules-center = ${selectedConfig.right-modules}
         underline-size = 2
         padding = 2
-        height = ${toString colors.bar_width}
+        height = ${toString theme.bar_width}
         width = ${toString rightWidth}
         module-margin-left = 2
         module-margin-right = 2
-        radius = ${toString colors.corner_radius}
-        offset-y = ${toString colors.window_gap}
+        radius = ${toString theme.corner_radius}
+        offset-y = ${toString theme.window_gap}
         offset-x = ${toString (selectedConfig.width - rightWidth)}
 
 
         [bar/fly-two]
         background = ''${colors.black}
         foreground = ''${colors.l-white}
-        font-0 = "${colors.font}:size=10:weight=bold"
-        font-1 = "${colors.font}:size=18:weight=bold;3"
-        font-2 = "${colors.font}:size=14:weight=bold;2"
-        font-3 = "${colors.font}:size=6"
-        font-4 = "${colors.emoji_font}:size=18:scale=8;2"
-        font-5 = "${colors.font}:size=24:weight=bold;5"
+        font-0 = "${theme.font}:size=10:weight=bold"
+        font-1 = "${theme.font}:size=18:weight=bold;3"
+        font-2 = "${theme.font}:size=14:weight=bold;2"
+        font-3 = "${theme.font}:size=6"
+        font-4 = "${theme.emoji_font}:size=18:scale=8;2"
+        font-5 = "${theme.font}:size=24:weight=bold;5"
         modules-center = media
         underline-size = 2
         padding = 2
-        height = ${toString colors.bar_width}
+        height = ${toString theme.bar_width}
         width = ${toString rightWidth}
         module-margin-left = 2
         module-margin-right = 0
-        radius = ${toString colors.corner_radius}
-        offset-y = ${toString (colors.bar_width + (2 * colors.window_gap))}
+        radius = ${toString theme.corner_radius}
+        offset-y = ${toString (theme.bar_width + (2 * theme.window_gap))}
         offset-x = ${toString (selectedConfig.flyTwoOffset)}
         #override-redirect = true
 
         [bar/fly]
         background = ''${colors.black}
         foreground = ''${colors.l-white}
-        font-0 = "${colors.font}:size=10:weight=bold"
-        font-1 = "${colors.font}:size=18:weight=bold;3"
-        font-2 = "${colors.font}:size=14:weight=bold;2"
-        font-3 = "${colors.font}:size=6"
-        font-4 = "${colors.emoji_font}:size=18:scale=8;2"
-        font-5 = "${colors.font}:size=24:weight=bold;5"
+        font-0 = "${theme.font}:size=10:weight=bold"
+        font-1 = "${theme.font}:size=18:weight=bold;3"
+        font-2 = "${theme.font}:size=14:weight=bold;2"
+        font-3 = "${theme.font}:size=6"
+        font-4 = "${theme.emoji_font}:size=18:scale=8;2"
+        font-5 = "${theme.font}:size=24:weight=bold;5"
         modules-center = weather bspwm
         underline-size = 2
         padding = 2
-        height = ${toString colors.bar_width}
+        height = ${toString theme.bar_width}
         width = ${toString selectedConfig.leftWidth}
         module-margin-left = 2
         module-margin-right = 0
-        radius = ${toString colors.corner_radius}
-        offset-y = ${toString (colors.bar_width + (2 * colors.window_gap))}
+        radius = ${toString theme.corner_radius}
+        offset-y = ${toString (theme.bar_width + (2 * theme.window_gap))}
         offset-x = ${toString (selectedConfig.flyOffset)}
         #override-redirect = true
 
@@ -155,24 +155,24 @@ in
         [bar/top]
         background = ''${colors.black}
         foreground = ''${colors.l-white}
-        font-0 = "${colors.font}:size=10:weight=bold"
-        font-1 = "${colors.font}:size=18:weight=bold;3"
-        font-2 = "${colors.font}:size=14:weight=bold;2"
-        font-3 = "${colors.font}:size=6"
-        font-4 = "Noto Color Emoji:size=18:scale=8;2"
-        font-5 = "${colors.font}:size=24:weight=bold;5"
+        font-0 = "${theme.font}:size=10:weight=bold"
+        font-1 = "${theme.font}:size=18:weight=bold;3"
+        font-2 = "${theme.font}:size=14:weight=bold;2"
+        font-3 = "${theme.font}:size=6"
+        font-4 = "${theme.emoji_font}:size=18:scale=8;2"
+        font-5 = "${theme.font}:size=24:weight=bold;5"
         modules-right = ${selectedConfig.right-modules}
         modules-left = ${selectedConfig.left-modules}
         modules-center = date
         underline-size = 2
         padding = 2
-        height = ${toString colors.bar_width}
+        height = ${toString theme.bar_width}
         width = ${toString selectedConfig.width}
         module-margin-left = 1
         module-margin-right = 1
-        radius = ${toString colors.corner_radius}
-        offset-y = ${toString colors.window_gap}
-        offset-x = ${toString colors.window_gap}
+        radius = ${toString theme.corner_radius}
+        offset-y = ${toString theme.window_gap}
+        offset-x = ${toString theme.window_gap}
 
         [module/network]
         type = internal/network
@@ -184,7 +184,7 @@ in
         ramp-signal-3 = 󰤨
         ${selectedConfig.format-connected}
         label-connected = ${selectedConfig.label-connected}
-        label-disconnected = %{T3}${selectedConfig.disconnected-symbol}%{T1} %{F#${colors.white}}Disconnected
+        label-disconnected = %{T3}${selectedConfig.disconnected-symbol}%{T1} %{F#${theme.colors.white}}Disconnected
     '';
 
     xdg.configFile."polybar/scripts/batteryremaining.sh".text =
@@ -196,10 +196,10 @@ in
                 "9fd356"
             ]
             [
-                "${colors.white}"
-                "${colors.l_red}"
-                "${colors.l_magenta}"
-                "${colors.l_green}"
+                "${theme.colors.white}"
+                "${theme.colors.l_red}"
+                "${theme.colors.l_magenta}"
+                "${theme.colors.l_green}"
             ]
             (builtins.readFile ./scripts/batteryremaining.sh);
 
@@ -207,9 +207,9 @@ in
         #!/bin/sh
 
         if protonvpn status | grep -q 'Connected'; then
-            echo '%{F#${colors.l_green}}%{F-}' 
+            echo '%{F#${theme.colors.l_green}}%{F-}' 
         else
-            echo '%{F#${colors.l_red}}%{F-}'
+            echo '%{F#${theme.colors.l_red}}%{F-}'
         fi
     '';
 
@@ -234,18 +234,18 @@ in
         include-file = ~/.config/polybar/modules/commonmods.ini
            
         [colors]
-        black = #aa${colors.black}
-        black-alt = #aa${colors.black_alt}
-        red = #${colors.red}
-        magenta = #aa${colors.magenta}
-        white = #${colors.white}
-        blue = #aa${colors.blue}
-        l-red = #${colors.l_red}
-        l-green = #${colors.l_green}
-        l-blue = #${colors.l_blue}
-        l-magenta = #${colors.l_magenta}
-        l-white = #${colors.l_white}
-        m-magenta = #aa${colors.m_magenta}
+        black = #aa${theme.colors.black}
+        black-alt = #aa${theme.colors.black_alt}
+        red = #${theme.colors.red}
+        magenta = #aa${theme.colors.magenta}
+        white = #${theme.colors.white}
+        blue = #aa${theme.colors.blue}
+        l-red = #${theme.colors.l_red}
+        l-green = #${theme.colors.l_green}
+        l-blue = #${theme.colors.l_blue}
+        l-magenta = #${theme.colors.l_magenta}
+        l-white = #${theme.colors.l_white}
+        m-magenta = #aa${theme.colors.m_magenta}
 
         [module/weather]
         type = custom/script

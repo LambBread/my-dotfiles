@@ -1,7 +1,7 @@
 {
     config,
     pkgs,
-    colors,
+    theme,
     personal,
     ...
 }:
@@ -55,7 +55,7 @@
             useQuickCss = true;
         };
     };
-    xdg.configFile."equibop/settings/quickCss.css".text = colors.discordCss;
+    xdg.configFile."equibop/settings/quickCss.css".text = theme.resources.discordCss;
 
     services.gnome-keyring = {
         enable = true;
@@ -71,16 +71,16 @@
     services.xsettingsd = {
         enable = true;
         settings = {
-            "Net/ThemeName" = "${colors.theme}";
-            "Net/IconThemeName" = "${colors.icon_theme}";
-            "Gtk/CursorThemeName" = "${colors.cursor_theme}";
-            "Gtk/FontName" = "${colors.font} 11";
+            "Net/ThemeName" = "${theme.gtk_theme}";
+            "Net/IconThemeName" = "${theme.icon_theme}";
+            "Gtk/CursorThemeName" = "${theme.cursor_theme}";
+            "Gtk/FontName" = "${theme.font} 11";
         };
     };
 
     xdg.configFile."gsimplecal/config".text = ''
         show_week_numbers = 1
-        mainwindow_yoffset = ${toString (colors.bar_width + colors.window_gap + 2)}
+        mainwindow_yoffset = ${toString (theme.bar_width + theme.window_gap + 2)}
     '';
 
     services.gammastep = {
