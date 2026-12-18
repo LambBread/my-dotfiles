@@ -30,7 +30,8 @@ rec {
         l_pink = "f5a9b8";
         red = "B8401F";
         cyan = "5bcefa";
-        l_black = "72647c";
+        #l_black = "72647c";
+        l_black = utils.makeGrayWithBlack "#${black}";
         l_green = "9fd356";
         l_yellow = "e0de4b";
         l_blue = "6ba1db";
@@ -172,6 +173,27 @@ rec {
                 rgb = hexToRgb hexStr;
             in
             "${toString rgb.r}${separator}${toString rgb.g}${separator}${toString rgb.b}";
+
+        makeGrayWithBlack =
+            hexCode:
+            let
+                inOklch = inputs.nix-colorizer.hex.to.oklch hexCode;
+                saturated = inOklch // {
+                    C = inOklch.C - 0.06;
+                };
+            in
+            pkgs.lib.removePrefix "#"
+            (
+                inputs.nix-colorizer.oklch.to.hex (inputs.nix-colorizer.oklch.lighten saturated 0.3)
+            );
+
+        ansiBackground = 
+            color:
+            "48;2;${hexToRgbStr "#${color}" ";"}";
+
+        ansiForeground = 
+            color:
+            "38;2;${hexToRgbStr "#${color}" ";"}";
 
         makeDarkShade =
             hexCode:

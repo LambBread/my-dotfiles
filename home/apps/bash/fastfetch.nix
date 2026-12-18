@@ -1,11 +1,13 @@
 {
     theme,
+    pkgs,
     ...
 }:
 {
-    programs.fastfetch = {
-        enable = true;
-    };
+    programs.fastfetch.enable = true;
+    home.packages = with pkgs; [
+        hyfetch
+    ];
     xdg.configFile."fastfetch/presets/default.jsonc".text = ''
         {
           "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/dev/doc/json_schema.json",
@@ -103,37 +105,37 @@
             
             {
                 "type": "memory",
-                "key": "{#95}│{#white}  RAM         ",
+                "key": "{#95}│{#${theme.utils.ansiForeground theme.colors.l_pink}}  RAM         ",
                 "percent":
                 {
                     "type": ["num", "bar"]
                 },
                 "format": "{percentage-bar}\u001b[111G{#95}│",
-                "keyColor": "white"
+                "keyColor": "${theme.utils.ansiForeground theme.colors.l_pink}"
             },
             {
                 "type": "swap",
-                "key": "{#95}│{#white}  Swap        ",
+                "key": "{#95}│{#${theme.utils.ansiForeground theme.colors.l_pink}}  Swap        ",
                 "percent":
                 {
                     "type": ["num", "bar"]
                 },
                 "format": "{percentage-bar}\u001b[111G{#95}│",
-                "keyColor": "white"
+                "keyColor": "${theme.utils.ansiForeground theme.colors.l_pink}"
             },
             {
                 "type": "disk",
-                "key": "{#95}│{#white} 󰋊 Disk        ",
+                "key": "{#95}│{#${theme.utils.ansiForeground theme.colors.l_pink}} 󰋊 Disk        ",
                 "percent": {
                     "type": ["num", "bar"]
                 },
                 "format": "{size-percentage-bar} {mountpoint} ({filesystem})\u001b[111G{#95}│",
-                "keyColor": "white"
+                "keyColor": "${theme.utils.ansiForeground theme.colors.l_pink}"
             },
             {
                 "type": "battery",
-                "key": "{#95}│{#white}  Battery     ",
-                "keyColor": "white",
+                "key": "{#95}│{#${theme.utils.ansiForeground theme.colors.l_pink}}  Battery     ",
+                "keyColor": "${theme.utils.ansiForeground theme.colors.l_pink}",
                 "percent": {
                     "type": ["num", "bar"]
                 },
@@ -141,21 +143,21 @@
             },
             {
                 "type": "cpu",
-                "key": "{#95}│{#white}  CPU         ",
-                "keyColor": "white",
+                "key": "{#95}│{#${theme.utils.ansiForeground theme.colors.l_pink}}  CPU         ",
+                "keyColor": "${theme.utils.ansiForeground theme.colors.l_pink}",
                 "format": "{name} @ {freq-max}\u001b[111G{#95}│"
             },
             {
                 "type": "gpu",
-                "key": "{#95}│{#white}  GPU         ",
+                "key": "{#95}│{#${theme.utils.ansiForeground theme.colors.l_pink}}  GPU         ",
                 "format": "{name}\u001b[111G{#95}│",
-                "keyColor": "white"
+                "keyColor": "${theme.utils.ansiForeground theme.colors.l_pink}"
             },
             {
                 "type": "display",
-                "key": "{#95}│{#white} 󰍹 Display     ",
+                "key": "{#95}│{#${theme.utils.ansiForeground theme.colors.l_pink}} 󰍹 Display     ",
                 "format": "{name} {width}x{height} @ {refresh-rate}Hz\u001b[111G{#95}│",
-                "keyColor": "white"
+                "keyColor": "${theme.utils.ansiForeground theme.colors.l_pink}"
             },
 
             
@@ -199,22 +201,18 @@
             {
                 "type": "custom",
                 "key": " ",
-                "format": "{#38;2;${theme.utils.hexToRgbStr "#${theme.colors.black_alt}" ";"}} {#30} {#38;2;${theme.utils.hexToRgbStr "#${theme.colors.m_magenta}" ";"}} {#35} {#95} {#38;2;${theme.utils.hexToRgbStr "#${theme.colors.pink}" ";"}} {#38;2;${theme.utils.hexToRgbStr "#${theme.colors.l_pink}" ";"}}"
+                "format": "{#${theme.utils.ansiForeground theme.colors.black_alt}} {#30} {#${theme.utils.ansiForeground theme.colors.m_magenta}} {#35} {#95} {#${theme.utils.ansiForeground theme.colors.m_white}} {#90}"
             },
             {
                 "type": "custom",
                 "key": " ",
-                "format": "{#31} {#32} {#33} {#34} {#36} {#37} {#38;2;${theme.utils.hexToRgbStr "#${theme.colors.m_white}" ";"}}"
+                "format": "{#31} {#32} {#33} {#34} {#36} {#37} {#${theme.utils.ansiForeground theme.colors.pink}}"
             },
             {
                 "type": "custom",
                 "key": " ",
-                "format": "{#91} {#92} {#93} {#94} {#96} {#97} {#90}"
+                "format": "{#91} {#92} {#93} {#94} {#96} {#97} {#${theme.utils.ansiForeground theme.colors.l_pink}}"
             }
-            //{
-            //    "type": "custom",
-            //    "key": "{#38;2;${theme.utils.hexToRgbStr "#${theme.colors.black_alt}" ";"}}"
-            //}
           ]
         }
     '';

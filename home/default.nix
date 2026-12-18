@@ -25,10 +25,12 @@
         gimp
         inkscape
 
+        kitty
+        tty-clock
+        cmus
+
         ristretto
         atril
-
-        kitty
 
         freecad
         blender
@@ -36,11 +38,6 @@
 
         simplescreenrecorder
         prismlauncher
-        hyfetch
-        blesh
-        tty-clock
-        cmus
-        cowsay
 
     ];
     home.activation.makeDirectories = ''

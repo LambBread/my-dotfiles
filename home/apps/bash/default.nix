@@ -7,6 +7,10 @@
     imports = [
         ./fastfetch.nix
     ];
+    home.packages = with pkgs; [
+        blesh
+        cowsay
+    ];
     home.file.".dircolors".source = ./.dircolors;
     home.file.".blerc".source = ./.blerc;
     # xdg.configFile."fastfetch" = {
