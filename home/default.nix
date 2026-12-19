@@ -15,6 +15,7 @@
         ./apps/bspwm
         ./apps/librewolf
         ./apps/polybar
+        ./apps/rofi
         ./apps/qt.nix
         ./apps/git.nix
     ];

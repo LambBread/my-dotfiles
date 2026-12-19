@@ -42,6 +42,7 @@
             "mod3 + a" = "rofi -show window";
             "mod3 + s" = "rofi -show drun";
             "mod3 + d" = "rofi -modi 'clipboard:greenclip print' -show clipboard -run-command '{cmd}'";
+            "mod3 + f" = "/home/${personal.SHORT_NAME}/.config/rofi/powermenu.sh";
             "mod3 + l" = "dm-tool lock";
             "mod3 + {z,x,c}" = "xdotool click {1,3,2}";
             "mod3 + comma" = "pkill picom; sleep 1; picom -b";

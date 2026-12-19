@@ -45,13 +45,13 @@
         };
         initExtra = ''
             eval "$(dircolors -b ~/.dircolors)"
-            PS1='\[\033[00;38;2;${theme.utils.hexToRgbStr "#${theme.colors.pink}" ";"}m\]\
-            \[\033[00;01;48;2;${theme.utils.hexToRgbStr "#${theme.colors.pink}" ";"}m\] \u\
-            \[\033[00;105;38;2;${theme.utils.hexToRgbStr "#${theme.colors.pink}" ";"}m\]\[\033[00;01;105m\] \w \
-            \[\033[00;95;45m\]\[\033[35;48;2;${theme.utils.hexToRgbStr "#${theme.colors.m_magenta}" ";"}m\]\
-            \[\033[38;2;${theme.utils.hexToRgbStr "#${theme.colors.m_magenta}" ";"};40m\]\
-            \[\033[30;48;2;${theme.utils.hexToRgbStr "#${theme.colors.black_alt}" ";"}m\]\
-            \[\033[38;2;${theme.utils.hexToRgbStr "#${theme.colors.black_alt}" ";"};106m\]\
+            PS1='\[\033[00;${theme.utils.ansiForeground "${theme.colors.pink}"}m\]\
+            \[\033[00;01;${theme.utils.ansiBackground "${theme.colors.pink}"}m\] \u\
+            \[\033[00;105;${theme.utils.ansiForeground "${theme.colors.pink}"}m\]\[\033[00;01;105m\] \w \
+            \[\033[00;95;45m\]\[\033[35;${theme.utils.ansiBackground "${theme.colors.m_magenta}"}m\]\
+            \[\033[${theme.utils.ansiForeground "${theme.colors.m_magenta}"};40m\]\
+            \[\033[30;${theme.utils.ansiBackground "${theme.colors.black_alt}"}m\]\
+            \[\033[${theme.utils.ansiForeground "${theme.colors.black_alt}"};106m\]\
             \[\033[00;01;03;106;30m\]  \A\[\033[00;96m\] \[\033[00m\] '
 
             if [[ $- == *i* ]]; then

@@ -182,18 +182,13 @@ rec {
                     C = inOklch.C - 0.06;
                 };
             in
-            pkgs.lib.removePrefix "#"
-            (
+            pkgs.lib.removePrefix "#" (
                 inputs.nix-colorizer.oklch.to.hex (inputs.nix-colorizer.oklch.lighten saturated 0.3)
             );
 
-        ansiBackground = 
-            color:
-            "48;2;${hexToRgbStr "#${color}" ";"}";
+        ansiBackground = color: "48;2;${hexToRgbStr "#${color}" ";"}";
 
-        ansiForeground = 
-            color:
-            "38;2;${hexToRgbStr "#${color}" ";"}";
+        ansiForeground = color: "38;2;${hexToRgbStr "#${color}" ";"}";
 
         makeDarkShade =
             hexCode:
