@@ -4,18 +4,17 @@ These are my NixOS dotfiles for a riced bspwm setup.
 
 ## Preview
 
+### 2026-12-19
+
+![Preview 1](./preview/20261219_screenshot1.png)
+
+![Preview 2](./preview/20261219_screenshot2.png)
+
 ### 2026-11-09
 
 ![Preview 1](./preview/20261109_screenshot1.png)
 
-![Preview 2](./preview/20261109-screenshot2.png)
-
-### 2026-10-14
-
-![Preview 1](./preview/20261013_screenshot1.png)
-
-![Preview 2](./preview/20261013_screenshot2.png)
-
+![Preview 2](./preview/20261109_screenshot2.png)
 
 ## Important keybinds
 
