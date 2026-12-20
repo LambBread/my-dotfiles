@@ -38,7 +38,7 @@
             "mod3 + w" = "librewolf";
             "mod3 + e" = "thunar";
             "mod3 + r" = "pkill -x sxhkd; sleep 1; sxhkd &";
-            "mod3 + t" = "ghostty";
+            "mod3 + t" = "kitty";
             "mod3 + a" = "rofi -show window";
             "mod3 + s" = "rofi -show drun";
             "mod3 + d" = "rofi -modi 'clipboard:greenclip print' -show clipboard -run-command '{cmd}'";

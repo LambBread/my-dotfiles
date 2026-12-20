@@ -35,6 +35,7 @@ let
             pgrep -x polybar || ~/.config/sxhkd/polybarlaunch.sh
             feh --bg-fill ~/Pictures/wallpaper/wallpaper.png
             nm-applet &
+            pgrep xpad || xpad &
             protonvpn connect &
         '';
     };
@@ -65,6 +66,7 @@ let
             pgrep -x polybar || ~/.config/sxhkd/polybarlaunch.sh
             feh --bg-fill ~/Pictures/wallpaper/wallpaper.png
             nm-applet &
+            pgrep -x xpad || xpad &
         '';
     };
     monitors = if personal.DESK_NAME == "desktop" then desktop.monitors else laptop.monitors;
@@ -72,10 +74,10 @@ let
 in
 {
     imports = [
-        ./dunst.nix
-        ./picom.nix
         ./sxhkd.nix
     ];
+    services.blueman-applet.enable = true;
+    services.polkit-gnome.enable = true;
     xsession.windowManager.bspwm = {
         enable = true;
         inherit monitors;
@@ -105,6 +107,13 @@ in
                 layer = "above";
             };
             "Gsimplecal".sticky = true;
+            "xpad" = {
+                state = "floating";
+                sticky = true;
+                follow = false;
+                layer = "below";
+                focus = false;
+            };
             "Conky".manage = false;
         };
         extraConfig = ''

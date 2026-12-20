@@ -43,6 +43,11 @@ let
 
 in
 {
+
+    xdg.configFile."gsimplecal/config".text = ''
+        show_week_numbers = 1
+        mainwindow_yoffset = ${toString (theme.bar_width + theme.window_gap + 2)}
+    '';
     xdg.configFile."polybar/config.ini".text = ''
         include-file = ~/.config/polybar/modules/modules.ini
 

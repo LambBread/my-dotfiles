@@ -9,15 +9,19 @@
 
     imports = [
         ./apps/bash
-        ./apps/conky
-        ./apps/ghostty
-        ./apps/gtk
         ./apps/bspwm
+        ./apps/conky
+        ./apps/dunst
+        ./apps/fastfetch
+        ./apps/gtk
+        ./apps/kitty
         ./apps/librewolf
+        ./apps/picom
         ./apps/polybar
         ./apps/rofi
-        ./apps/qt.nix
         ./apps/git.nix
+        ./apps/qt.nix
+        ./apps/xdg.nix
     ];
     home.packages = with pkgs; [
         ungoogled-chromium
@@ -26,9 +30,9 @@
         gimp
         inkscape
 
-        kitty
         tty-clock
         cmus
+        xpad
 
         ristretto
         atril
@@ -64,8 +68,6 @@
         ];
     };
 
-    services.blueman-applet.enable = true;
-    services.polkit-gnome.enable = true;
     services.xsettingsd = {
         enable = true;
         settings = {
@@ -75,11 +77,6 @@
             "Gtk/FontName" = "${theme.font} 11";
         };
     };
-
-    xdg.configFile."gsimplecal/config".text = ''
-        show_week_numbers = 1
-        mainwindow_yoffset = ${toString (theme.bar_width + theme.window_gap + 2)}
-    '';
 
     services.gammastep = {
         enable = true;

@@ -1,5 +1,6 @@
 {
     pkgs,
+    inputs,
     config,
     ...
 }:
@@ -9,6 +10,10 @@
         ./highlight.nix
         ./autocmd.nix
         ./lines.nix
+    ];
+
+    nixpkgs.overlays = [
+        inputs.neovim-nightly-overlay.overlays.default
     ];
 
     programs.nixvim = {

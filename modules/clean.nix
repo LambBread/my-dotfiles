@@ -4,6 +4,11 @@
     ...
 }:
 {
+    environment.systemPackages = with pkgs; [
+        bleachbit
+        luckybackup
+    ];
+
     systemd.services.bleachbit-daily = {
         description = "Run BleachBit daily on both the root and user level";
         path = [

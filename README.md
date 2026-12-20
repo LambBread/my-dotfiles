@@ -119,9 +119,6 @@ git update-index --skip-worktree personal.nix
 
 - The conky config was originally created by [AguilarLagunasAturo](https://github.com/AguilarLagunasArturo/conky-themes).
 - The rofi config was originally created by [Prayag2](https://github.com/Prayag2/dotfiles).
-- The ghostty shaders were originally created by 
-  [sahaj-b](https://github.com/sahaj-b/ghostty-cursor-shaders) (MIT license) and 
-  [qwerasd205](https://github.com/0xhckr/ghostty-shaders/blob/main/bloom.glsl).
 
 The default wallpaper is "Starry Sky", made by an unknown Reddit user on a [deleted post](https://www.reddit.com/r/wallpapers/comments/2w3h8ik/starry_sky_2560x1440/). 
 

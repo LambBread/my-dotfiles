@@ -22,8 +22,8 @@
             <name>Open Terminal Here</name>
             <submenu></submenu>
             <unique-id>1785700247397756-1</unique-id>
-            <command>ghostty --working-directory=&quot;%d&quot;</command>
-            <description>Open Ghostty in the current directory</description>
+            <command>kitty -d &quot;%d&quot;</command>
+            <description>Open Kitty in the current directory</description>
             <range>*</range>
             <patterns>*</patterns>
             <startup-notify/>
@@ -34,7 +34,7 @@
             <name>Open Neovim Here</name>
             <submenu></submenu>
             <unique-id>1785700247397770-2</unique-id>
-            <command>ghostty --working-directory=&quot;%d&quot; --command=&quot;nvim &apos;%f&apos;&quot;</command>
+            <command>kitty -d &quot;%d&quot; nvim &apos;%f&apos;</command>
             <description>Open Neovim in Ghostty</description>
             <range></range>
             <patterns>*</patterns>

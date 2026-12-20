@@ -6,11 +6,15 @@
 }:
 {
     imports = [
-        ./clean.nix
-        ./pkgs.nix
-        ./bspwm.nix
+
         ./nixvim
         ./plymouth
+        ./bspwm.nix
+        ./clean.nix
+        ./flatpak.nix
+        ./pkgs.nix
+        ./theming.nix
+        ./thunar.nix
     ];
 
     nix.settings.experimental-features = [
@@ -30,13 +34,6 @@
     services.xserver.xkb = {
         layout = "us";
         variant = "";
-    };
-
-    # setup kvantum
-    qt = {
-        enable = true;
-        platformTheme = "qt5ct";
-        style = "kvantum";
     };
 
     # Bootloader.
@@ -101,20 +98,17 @@
 
     # Enable networking
     networking.networkmanager.enable = true;
-    programs.nm-applet.enable = true;
     networking.firewall.checkReversePath = false;
 
     programs.appimage.enable = true;
     programs.appimage.binfmt = true;
     security.polkit.enable = true;
     security.polkit.enablePkexecWrapper = true;
-    services.blueman.enable = true;
+    services.gnome.gnome-keyring.enable = true;
     services.dbus.enable = true;
     services.envfs.enable = true;
     services.greenclip.enable = true;
-    services.gnome.gnome-keyring.enable = true;
     services.gvfs.enable = true;
-    services.tumbler.enable = true;
     services.udisks2.enable = true;
     services.pipewire = {
         enable = true;
@@ -133,13 +127,9 @@
     hardware.graphics.enable = true;
     hardware.graphics.enable32Bit = true;
     environment.sessionVariables = {
-        TERMINAL = "ghostty";
         GTK_USE_PORTAL = "1";
         # QT_QPA_PLATFORMTHEME = "kvantum";
         # QT_STYLE_OVERRIDE = "kvantum";
         # XCURSOR_THEME = "Adwaita";
-    };
-    xdg.terminal-exec.settings = {
-        default = [ "com.mitchellh.ghostty.desktop" ];
     };
 }

@@ -4,9 +4,6 @@
     ...
 }:
 {
-    imports = [
-        ./fastfetch.nix
-    ];
     home.packages = with pkgs; [
         blesh
         cowsay
