@@ -1,6 +1,6 @@
 # My dotfiles
 
-These are my NixOS dotfiles for a riced bspwm setup.
+These are my NixOS dotfiles for a riced, purple bspwm setup.
 
 ## Preview
 
@@ -26,10 +26,11 @@ These are my NixOS dotfiles for a riced bspwm setup.
 - `Hyper + W` - LibreWolf
 - `Hyper + E` - Thunar
 - `Hyper + R` - reload sxhkd
-- `Hyper + T` - Ghostty
+- `Hyper + T` - Kitty
 - `Hyper + A` - open rofi (window)
 - `Hyper + S` - open rofi (drun)
 - `Hyper + D` - open clipboard history
+- `Hyper + F` - power options
 - `Hyper + L` - lock screen
 - `Hyper + Z,X,C` - left, right, middle click
 - `Hyper + ,` - reload picom
@@ -67,7 +68,9 @@ These are my NixOS dotfiles for a riced bspwm setup.
 - `,l` - next buffer
 
 
-## Installation (NixOS)
+## Installation
+
+This config only works on NixOS.
 
 1. Install Git and enable flakes in your existing configuration.
 
@@ -117,8 +120,8 @@ git update-index --skip-worktree personal.nix
 
 ## Credits
 
-- The conky config was originally created by [AguilarLagunasAturo](https://github.com/AguilarLagunasArturo/conky-themes).
-- The rofi config was originally created by [Prayag2](https://github.com/Prayag2/dotfiles).
+- The conky config is based on [AguilarLagunasAturo/conky-themes](https://github.com/AguilarLagunasArturo/conky-themes).
+- The rofi config is based on [Prayag2/dotfiles](https://github.com/Prayag2/dotfiles).
 
 The default wallpaper is "Starry Sky", made by an unknown Reddit user on a [deleted post](https://www.reddit.com/r/wallpapers/comments/2w3h8ik/starry_sky_2560x1440/). 
 
@@ -132,5 +135,6 @@ The default wallpaper is "Starry Sky", made by an unknown Reddit user on a [dele
 > "NixOwOs" logo by [u/ant-arctica](https://www.reddit.com/r/linuxmasterrace/comments/lzdwl4/nixowos/), based on 
 > original NixOS Logo by Tim Cuthbertson.
 
-A fork of the GTK theme [Qogir](https://github.com/vinceliuice/Qogir-theme) and a fork of the icon theme
-[Rowaita](https://github.com/4e6anenk0/Rowaita-icon-theme) are used.
+A fork of the GTK theme [Qogir](https://github.com/vinceliuice/Qogir-theme), a fork of the icon theme
+[Rowaita](https://github.com/4e6anenk0/Rowaita-icon-theme), and a fork of the Kvantum
+theme [Arc](https://github.com/PapirusDevelopmentTeam/arc-kde) are used.

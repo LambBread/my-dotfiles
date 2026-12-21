@@ -19,9 +19,10 @@
         ./apps/picom
         ./apps/polybar
         ./apps/rofi
-        ./apps/git.nix
-        ./apps/qt.nix
-        ./apps/xdg.nix
+        ./git.nix
+        ./qt.nix
+        ./tmux.nix
+        ./xdg.nix
     ];
     home.packages = with pkgs; [
         ungoogled-chromium
