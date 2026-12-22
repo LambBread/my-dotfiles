@@ -110,6 +110,7 @@
     services.greenclip.enable = true;
     services.gvfs.enable = true;
     services.udisks2.enable = true;
+    services.printing.enable = true;
     services.pipewire = {
         enable = true;
         alsa.enable = true;
