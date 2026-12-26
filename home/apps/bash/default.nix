@@ -54,7 +54,8 @@
             if [[ $- == *i* ]]; then
                 source ${pkgs.blesh}/share/blesh/ble.sh
                 fetch
-                btw | cowsay -f tux
+                printf "\033]66;s=2;$(btw)\a\n\n"
+                # btw | cowsay -f tux
             fi
         '';
     };
