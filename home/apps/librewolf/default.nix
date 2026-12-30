@@ -105,7 +105,9 @@
                 "privacy.resistFingerprinting" = false;
                 "privacy.fingerprintingProtection" = true;
                 "privacy.fingerprintingProtection.overrides" = "+AllTargets,-CSSPrefersColorScheme";
-                "privacy.sanitize.sanitizeOnShutdown" = false;
+                "privacy.clearOnShutdown.cookies" = false;
+                "privacy.cookie.lifetimePolicy" = 0;
+                "privacy.clearOnShutdown.history" = true;
                 "webgl.disabled" = false;
                 "layers.acceleration.disabled" = false;
                 "gfx.webrender.all" = true;
