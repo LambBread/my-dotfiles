@@ -1,6 +1,7 @@
 {
     pkgs,
     theme,
+    personal,
     ...
 }:
 {
@@ -36,8 +37,7 @@
             "cp" = "cp -v";
             "mv" = "mv -v";
             "btw" = "echo \"I use NixOS btw\"";
-            "nrs" = "sudo nixos-rebuild switch --flake /etc/nixos/#desktop";
-            "nrsl" = "sudo nixos-rebuild switch --flake /etc/nixos/#laptop";
+            "nrs" = "sudo nixos-rebuild switch --flake /etc/nixos/#${personal.DESK_NAME}";
             "ncg" = "sudo nix-collect-garbage";
         };
         initExtra = ''

@@ -101,7 +101,16 @@
         wantedBy = [ "timers.target" ];
         timerConfig = {
             OnCalendar = "*-*-01 00:30:00";
-            Persistent = true;
+            Persistent = false;
         };
     };
+
+    system.autoUpgrade = {
+        enable = true;
+        flake = "/etc/nixos/#${personal.DESK_NAME}";
+        flags = [ "-L" ];
+        dates = "*-*-01 00:45:00";
+        persistent = false;
+    };
+    programs.git.config.safe.directory = [ "/home/${personal.SHORT_NAME}/.dotfiles" ];
 }

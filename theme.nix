@@ -71,7 +71,7 @@ rec {
             l_white = "#${colors.l_white}";
             white = "#${colors.white}";
         }).${pkgs.stdenv.hostPlatform.system};
-    font_pkg = pkgs.nerd-fonts.monaspace;
+    font_pkg = pkgs.nerd-fonts.monaspice;
     emoji_font_pkg = pkgs.noto-fonts-color-emoji;
     window_gap = 12;
     corner_radius = 12;

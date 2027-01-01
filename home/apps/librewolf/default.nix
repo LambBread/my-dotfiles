@@ -105,9 +105,16 @@
                 "privacy.resistFingerprinting" = false;
                 "privacy.fingerprintingProtection" = true;
                 "privacy.fingerprintingProtection.overrides" = "+AllTargets,-CSSPrefersColorScheme";
+
+                "privacy.sanitize.sanitizeOnShutdown" = true;
                 "privacy.clearOnShutdown.cookies" = false;
+                "privacy.clearOnShutdown.offlineApps" = false;
+                "privacy.clearOnShutdown_v2.cookiesAndStorage" = false;
                 "privacy.cookie.lifetimePolicy" = 0;
                 "privacy.clearOnShutdown.history" = true;
+                "privacy.clearOnShutdown.downloads" = true;
+                "privacy.clearOnShutdown_v2.browsingHistoryAndDownloads" = true;
+
                 "webgl.disabled" = false;
                 "layers.acceleration.disabled" = false;
                 "gfx.webrender.all" = true;
